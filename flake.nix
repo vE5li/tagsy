@@ -14,7 +14,7 @@
       # host revision keeps a single glibc/mesa and lets the app use the normal
       # NixOS graphics path with no EGL wrapping. Bump this together with the
       # host when it updates.
-      url = "github:NixOS/nixpkgs/9ae611a455b90cf061d8f332b977e387bda8e1ca";
+      url = "github:NixOS/nixpkgs/09063bd1f2b36fd9fd793c36dfade7bd40a93dfc";
     };
 
     rust-overlay = {
