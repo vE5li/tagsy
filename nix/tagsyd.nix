@@ -2,7 +2,7 @@
   lib,
   rustPlatform,
   makeWrapper,
-  pdfium-binaries,
+  pdfium,
   ffmpeg,
   # Whether to build with the `preview-generation` cargo feature: the image +
   # pdfium (+ ffmpeg, for video) generation stack. A device whose
@@ -41,14 +41,14 @@ rustPlatform.buildRustPackage {
 
   # Point a generation-capable binary at its runtime preview tools:
   #  - pdfium: bound at runtime via libloading (not linked), so TAGSY_PDFIUM_LIB_PATH
-  #    gives the directory holding `libpdfium.so` (pinned nixpkgs pdfium-binaries).
+  #    gives the directory holding `libpdfium.so` (pinned nixpkgs pdfium).
   #  - ffmpeg/ffprobe: shelled out to for video frame extraction, so
   #    TAGSY_FFMPEG_PATH gives the directory holding those binaries.
   # Only wrapped for generation-capable builds; a no-generation build never
   # references pdfium or ffmpeg.
   postInstall = lib.optionalString withPreviewGeneration ''
     wrapProgram $out/bin/tagsyd \
-      --set-default TAGSY_PDFIUM_LIB_PATH ${pdfium-binaries}/lib \
+      --set-default TAGSY_PDFIUM_LIB_PATH ${pdfium}/lib \
       --set-default TAGSY_FFMPEG_PATH ${ffmpeg}/bin
   '';
 

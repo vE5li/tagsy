@@ -473,7 +473,7 @@
               # generation tools: libpdfium.so for PDF, ffmpeg/ffprobe for video.
               # The packaged daemon (nix/tagsyd.nix) sets these itself via a
               # wrapper; these cover the dev-shell workflow. Pinned nixpkgs builds.
-              TAGSY_PDFIUM_LIB_PATH = "${pkgs.pdfium-binaries}/lib";
+              TAGSY_PDFIUM_LIB_PATH = "${pkgs.pdfium}/lib";
               TAGSY_FFMPEG_PATH = "${pkgs.ffmpeg}/bin";
             }
             // androidEnv);

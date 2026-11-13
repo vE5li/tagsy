@@ -30,7 +30,7 @@ tokio = { workspace = true, features = ["rt-multi-thread", "sync"] }
 thiserror = { workspace = true }
 log = { workspace = true }
 
-flutter_rust_bridge = { workspace = true, optional = true }
+flutter_rust_bridge = { optional = true, version = "=2.13.0" }
 
 # Route the core's `log` output to logcat on Android instead of `env_logger`
 # (which targets a shell/stderr that Android does not have). Only compiled for

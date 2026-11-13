@@ -35,7 +35,7 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   path_provider: ^2.1.6
-  flutter_rust_bridge: 2.12.0
+  flutter_rust_bridge: 2.13.0
   # Annotations for the freezed sealed unions the flutter_rust_bridge codegen
   # emits for Rust enums-with-data (e.g. ApiEvent, OperationStatusDto). The
   # generated `api.dart` imports this and declares `part 'api.freezed.dart'`,
