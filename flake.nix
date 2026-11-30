@@ -462,7 +462,7 @@
               nativeBuildInputs =
                 androidTools
                 ++ linuxDesktopTools
-                ++ (with pkgs; [pkg-config]);
+                ++ [pkgs.pkg-config];
               buildInputs = with pkgs; [
                 openssl
               ];

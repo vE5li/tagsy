@@ -2,6 +2,8 @@
   lib,
   rustPlatform,
   makeWrapper,
+  pkg-config,
+  zstd,
   pdfium,
   ffmpeg,
   # Whether to build with the `preview-generation` cargo feature: the image +
@@ -37,7 +39,13 @@ rustPlatform.buildRustPackage {
   doCheck = false;
 
   # pdfium is only needed (and only referenced) when generation is compiled in.
-  nativeBuildInputs = lib.optionals withPreviewGeneration [makeWrapper];
+  nativeBuildInputs = [pkg-config] ++ lib.optionals withPreviewGeneration [makeWrapper];
+
+  # `zstd-sys` (backup archives) links nixpkgs' libzstd, found via pkg-config,
+  # instead of compiling its vendored copy. Set explicitly so the build doesn't
+  # depend on whether the surrounding environment sets it.
+  buildInputs = [zstd];
+  env.ZSTD_SYS_USE_PKG_CONFIG = "1";
 
   # Point a generation-capable binary at its runtime preview tools:
   #  - pdfium: bound at runtime via libloading (not linked), so TAGSY_PDFIUM_LIB_PATH
